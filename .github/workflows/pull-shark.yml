@@ -1,0 +1,37 @@
+name: Upgrade Pull Shark
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'Number of PRs per batch (50-100)'
+        required: true
+        default: '50'
+
+jobs:
+  merge-prs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create and merge pull requests
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "louitopia"
+          git config user.email "louitopia@https://github.com"
+
+          for i in $(seq 1 ${{ github.event.inputs.count }}); do
+            BRANCH="pr-auto-$RANDOM-$i"
+            git checkout -b "$BRANCH"
+            echo "PR update $(date +%s)-$i" >> log.txt
+            git add log.txt
+            git commit -m "Update $i"
+            git push origin "$BRANCH"
+
+            gh pr create --title "Auto PR $i" --body "Upgrading Pull Shark" --head "$BRANCH" --base main
+            gh pr merge "$BRANCH" --merge --delete-branch
+            git checkout main
+            git pull origin main
+            sleep 5
+          done
