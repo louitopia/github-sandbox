@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: 'Number of PRs per batch (50-100)'
+        description: 'Number of PRs per batch (keep at 40)'
         required: true
-        default: '50'
+        default: '40'
 
 jobs:
   merge-prs:
@@ -16,7 +16,7 @@ jobs:
 
       - name: Create and merge pull requests
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.MY_TOKEN }}
         run: |
           git config user.name "louitopia"
           git config user.email "louitopia@https://github.com"
@@ -33,5 +33,5 @@ jobs:
             gh pr merge "$BRANCH" --merge --delete-branch
             git checkout main
             git pull origin main
-            sleep 5
+            sleep 6
           done
