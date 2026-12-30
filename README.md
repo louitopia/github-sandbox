@@ -25,4 +25,3 @@ Rather than cluttering active development projects with trial commits, I use thi
 ##  Visitor Notice
 * **Automated Activity:** A large portion of the commits, branches, and merged pull requests in this repository are generated automatically by test scripts.
 * **Do Not Delete:** This repository remains intentionally public as an archive of workflow experiments and GitHub feature tests.
-* **Looking for Real Projects?** Check out my pinned repositories on my main profile: [@louitopia](https://github.com).
